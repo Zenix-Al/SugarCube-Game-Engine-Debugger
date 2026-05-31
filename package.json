@@ -1,0 +1,24 @@
+{
+  "name": "sugarcube-debugger",
+  "version": "1.0.0",
+  "description": "Advanced SugarCube debug panel with UI, configuration, and real-time variable inspection",
+  "main": "dist/debugger.js",
+  "scripts": {
+    "build": "node scripts/esbuild.mjs build",
+    "dev": "node scripts/esbuild.mjs dev",
+    "minify": "node scripts/esbuild.mjs minify",
+    "build:patch": "node scripts/esbuild.mjs build --bump",
+    "build:minor": "node scripts/esbuild.mjs build --bump --minor",
+    "build:major": "node scripts/esbuild.mjs build --bump --major"
+  },
+  "keywords": [
+    "sugarcube",
+    "debug",
+    "interactive-fiction"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

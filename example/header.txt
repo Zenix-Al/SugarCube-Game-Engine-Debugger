@@ -1,0 +1,15 @@
+// ==UserScript==
+// @name         {{NAME}}
+// @version      {{VERSION}}
+// @description  Advanced SugarCube debug panel with UI, configuration, and real-time variable inspection
+// @author       X Death
+// @match        file:///*.html
+// @match        file:///*.htm
+// @icon         https://f95zone.to/data/avatars/l/1963/1963870.jpg
+// @run-at       document-idle
+// @license      GPL-3.0-or-later
+// ==/UserScript==
+// ------------------------------------------------------------
+{{BANNER}}
+{{BUILD_INFO}}
+// ------------------------------------------------------------

@@ -1,0 +1,138 @@
+::StoryData
+{
+  "ifid": "D7900A88-D8E3-4B62-8FB6-9FFA0843FA40",
+  "format": "Twine.Sugarcube.2",
+  "format-version": "2.37.0",
+  "start": "Start"
+}
+
+:: Story-JavaScript [script]
+// Any additional setup scripts
+
+:: Story-CSS [stylesheet]
+body {
+  background: #f5f5f5;
+  font-family: Georgia, serif;
+}
+
+#passages {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+a {
+  color: #0066cc;
+  text-decoration: underline;
+  cursor: pointer;
+  margin: 5px 3px;
+}
+
+a:hover {
+  color: #0044aa;
+}
+
+:: Start
+<h1>Example SugarCube Story - With Debugger</h1>
+
+You wake up in a strange room. What do you do?
+
+<<if $visited === undefined>>
+  <<set $visited = 0>>
+<</if>>
+
+<<set $visited += 1>>
+
+[[Pick up the mysterious object|Pick Up Object]]
+[[Examine the room more closely|Examine Room]]
+[[Try to escape|Escape Attempt]]
+
+---
+**Debugger Tip:** Press **Ctrl+D** to open the debugger and see:
+- The conditions in this passage
+- Your variables ($visited, etc.)
+- All the links available
+- Toggle link underlines in Settings
+
+
+:: Pick Up Object
+You carefully pick up the object. It's warm to the touch...
+
+<<set $hasObject = true>>
+<<set $objectType = "mysterious crystal">>
+
+<<if $visited > 2>>
+  You've been here before. The object feels familiar.
+<</if>>
+
+[[Examine the crystal|Examine Crystal]]
+[[Put it down|Start]]
+[[Go back|Start]]
+
+
+:: Examine Room
+You look around carefully. The room is sparse and quiet.
+
+<<set $roomExamined = true>>
+
+<<if !$hasObject>>
+  You notice something glinting in the corner...
+<</if>>
+
+[[Check the corner|Pick Up Object]]
+[[Leave the room|Start]]
+
+
+:: Examine Crystal
+<<if $objectType === "mysterious crystal">>
+  The crystal pulses with an inner light. It's beautiful.
+  <<set $crystalExamined = true>>
+<</if>>
+
+<<if $visited > 3>>
+  You've held this crystal many times now.
+<<elseif $visited > 1>>
+  This is your second time examining it.
+<<else>>
+  You've never seen anything like it before.
+<</if>>
+
+[[Keep the crystal|Keep Crystal]]
+[[Destroy it|Destroy Crystal]]
+[[Return it|Start]]
+
+
+:: Keep Crystal
+<<if $crystalExamined>>
+  You hold the crystal close. A warm feeling spreads through you.
+  <<set $ending = "kept_crystal">>
+<</if>>
+
+**THE END - You kept the crystal.**
+
+[[Start Over|Start]]
+
+
+:: Destroy Crystal
+You smash the crystal against the ground. It shatters into a thousand pieces.
+
+<<set $ending = "destroyed_crystal">>
+<<set $hasObject = false>>
+
+The light fades from the room.
+
+**THE END - The crystal is gone.**
+
+[[Start Over|Start]]
+
+
+:: Escape Attempt
+You try the door, but it's locked. There's no way out... for now.
+
+<<set $escapeAttempted = true>>
+
+[[Try again|Pick Up Object]]
+[[Give up|Start]]

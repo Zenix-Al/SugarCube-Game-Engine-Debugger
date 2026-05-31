@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SugarCube Debugger - Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 { color: #00ff00; }
+    code {
+      background: #222;
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #ffff55;
+    }
+    pre {
+      background: #0a0a0a;
+      padding: 15px;
+      border-left: 3px solid #00ff00;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🐛 SugarCube Debugger - Setup Instructions</h1>
+
+    <h2>Step 1: Build the Debugger</h2>
+    <p>First, install dependencies and build the project:</p>
+    <pre>
+npm install
+npm run build
+    </pre>
+
+    <h2>Step 2: Include in Your SugarCube Story</h2>
+    <p>Add the built debugger script to your SugarCube HTML file. It should be loaded <strong>after</strong> jQuery and SugarCube:</p>
+    
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;My Story&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Your story will be injected here --&gt;
+
+    &lt;!-- Include after SugarCube loads --&gt;
+    &lt;script src="path/to/dist/debugger.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+
+    <h2>Step 3: Start Using</h2>
+    <p>When your story loads, you'll see a 🐛 button in the bottom-right corner.</p>
+    <ul>
+      <li><strong>Ctrl+D</strong> - Toggle the debugger panel</li>
+      <li><strong>Esc</strong> - Close the panel</li>
+      <li><strong>Click the 🐛 button</strong> - Toggle the panel</li>
+    </ul>
+
+    <h2>What You Can Debug</h2>
+    <ul>
+      <li>✅ View all if/elseif/else conditions in the current passage</li>
+      <li>✅ Inspect story variables ($) and temporary variables (_)</li>
+      <li>✅ See all links and where they lead</li>
+      <li>✅ Toggle visual link highlighting with custom colors</li>
+      <li>✅ Configure debug features on the Settings tab</li>
+    </ul>
+
+    <h2>Example: Using in Twee</h2>
+    <p>If you're using Twee/Twine to build your story:</p>
+    <pre>::StoryData
+{
+  "ifid": "YOUR-IFID"
+}
+
+:: Story-JavaScript [script]
+// Story setup scripts here
+
+:: Story-CSS [stylesheet]
+/* Story styles here */
+
+:: Start
+Your story begins here.
+
+[[Next Passage]]
+
+:: Next Passage
+If debug mode is active, you'll see debug info for this passage!
+
+<<if $someVariable>>
+  This condition will be visible in the Debug Info tab.
+<<endif>></pre>
+
+    <h2>API Reference</h2>
+    <p>Access the debugger programmatically:</p>
+    <pre>
+// Toggle the debugger
+window.sugarcubeDebugger.toggle()
+
+// Open the debugger
+window.sugarcubeDebugger.open()
+
+// Close the debugger (from code)
+window.sugarcubeDebugger.modal.close()
+
+// Completely remove the debugger
+window.sugarcubeDebugger.destroy()
+    </pre>
+
+    <h2>Troubleshooting</h2>
+    <dl>
+      <dt>❓ Debugger button doesn't appear</dt>
+      <dd>Make sure the script is loaded <strong>after</strong> SugarCube and jQuery are loaded.</dd>
+
+      <dt>❓ Settings don't persist</dt>
+      <dd>Check that localStorage is enabled in your browser. Settings are saved to <code>localStorage.sugarcubeDebugger</code>.</dd>
+
+      <dt>❓ Keyboard shortcuts don't work</dt>
+      <dd>Make sure your SugarCube story doesn't have other scripts intercepting Ctrl+D or Escape.</dd>
+
+      <dt>❓ Underlines look wrong</dt>
+      <dd>Try adjusting the underline color in the Settings tab. Some story CSS might override the default styling.</dd>
+    </dl>
+
+    <hr>
+    <p>For more details, see <code>README.md</code> in the project folder.</p>
+  </div>
+</body>
+</html>
